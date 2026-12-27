@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="P3bsQyjpOY-QCWiP6t9CZqrBHrks9mNR2Ax4A66JUgc" />
+  <meta name="theme-color" content="#090914">
+  <title>RESOLVE 2027 — Make It Happen</title>
+  <style>
+    :root{--bg:#090914;--panel:#131326;--panel2:#1a1a32;--line:#292944;--text:#f4f2ff;--muted:#aaa7c4;--purple:#9275ff;--pink:#ef78c8;--green:#6ee7b7}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#211744 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+    button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:linear-gradient(120deg,var(--purple),#b46cff);color:white;font-weight:700}
+    button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button.danger{background:#482333;color:#ffb7c8}
+    input,select{background:#0d0d1b;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);width:100%;outline:none}input:focus,select:focus{border-color:var(--purple)}
+    .wrap{max-width:1100px;margin:auto;padding:26px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{font-size:19px;font-weight:900;letter-spacing:2px}.brand span{color:var(--purple)}.muted{color:var(--muted)}.hidden{display:none!important}
+    .hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#211b3cdd,#17152add);margin-bottom:20px}
+    .eyebrow{color:#c2b4ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:9px 0}.hero p{color:var(--muted);margin:8px 0 18px}
+    .countdown{display:flex;gap:10px;flex-wrap:wrap}.timebox{min-width:74px;padding:10px 13px;border-radius:12px;background:#ffffff0c;border:1px solid #ffffff15;text-align:center}.timebox strong{display:block;font-size:23px}.timebox small{color:var(--muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.stat strong{font-size:26px;display:block}.stat span{color:var(--muted);font-size:13px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{margin:0;font-size:20px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.goal{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}
+    .goal-top{display:flex;justify-content:space-between;gap:10px}.goal h3{margin:0 0 5px;font-size:17px}.pill{font-size:11px;color:#d3c8ff;background:#302653;padding:4px 9px;border-radius:30px;white-space:nowrap}
+    .bar{height:8px;background:#292941;border-radius:20px;overflow:hidden;margin:13px 0 7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:20px}
+    .task{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #292944}.task input{width:17px;height:17px;accent-color:var(--purple)}.task.done label{text-decoration:line-through;color:var(--muted)}
+    .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.actions button{font-size:12px;padding:7px 10px}
+    .modal{position:fixed;inset:0;background:#05050bd9;display:grid;place-items:center;padding:18px;z-index:5}.modal-box{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:23px}.modal-box h2{margin-top:0}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+    .empty{text-align:center;padding:35px;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:35px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.hero{padding:22px}.top{align-items:flex-start}.wrap{padding:18px 14px 45px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">RESOLVE<span> 2027</span></div>
+    <button class="secondary" id="profileBtn">Profile</button>
+  </header>
+
+  <section id="welcome" class="hero hidden">
+    <div class="eyebrow">A fresh year. A fresh start.</div>
+    <h1>Make 2027<br><span style="color:#b7a4ff">your year.</span></h1>
+    <p>Create goals, build habits, and track every little win.</p>
+    <div class="field"><label for="nameInput">What should we call you?</label><input id="nameInput" maxlength="35" placeholder="Enter your name"></div>
+    <button id="startBtn">Get started →</button>
+  </section>
+
+  <main id="app" class="hidden">
+    <section class="hero">
+      <div class="eyebrow">Your year starts with one step</div>
+      <h1 id="greeting">Let's make it happen.</h1>
+      <p>Small steps every day add up to something big.</p>
+      <div class="eyebrow" style="margin:20px 0 9px">Countdown to 2027</div>
+      <div class="countdown" id="countdown"></div>
+    </section>
+    <section class="stats">
+      <div class="stat"><strong id="totalStat">0</strong><span>Resolutions</span></div>
+      <div class="stat"><strong id="doneStat">0</strong><span>Completed</span></div>
+      <div class="stat"><strong id="progressStat">0%</strong><span>Overall progress</span></div>
+    </section>
+    <div class="section-head"><h2>Your resolutions</h2><button id="addBtn">＋ Add resolution</button></div>
+    <div class="grid" id="goals"></div>
+    <footer>Your goals are saved in this browser on this device.</footer>
+  </main>
+</div>
+
+<div class="modal hidden" id="goalModal">
+  <div class="modal-box">
+    <h2 id="modalTitle">New resolution</h2>
+    <div class="field"><label for="goalName">Resolution</label><input id="goalName" maxlength="80" placeholder="e.g. Read more books"></div>
+    <div class="field"><label for="category">Category</label><select id="category"><option>Personal growth</option><option>School</option><option>Health</option><option>Creativity</option><option>Technology</option><option>Other</option></select></div>
+    <div class="field"><label for="taskNames">Tasks (one per line)</label><textarea id="taskNames" rows="4" placeholder="Read 10 pages&#10;Study for 30 minutes" style="width:100%;background:#0d0d1b;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);resize:vertical"></textarea></div>
+    <div class="actions"><button id="saveGoal">Save resolution</button><button class="secondary" id="cancelGoal">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="profileModal">
+  <div class="modal-box">
+    <h2>Your profile</h2>
+    <div class="field"><label for="profileName">Name</label><input id="profileName" maxlength="35"></div>
+    <div class="actions"><button id="saveProfile">Save</button><button class="secondary" id="closeProfile">Close</button><button class="danger" id="resetData">Reset local data</button></div>
+    <p class="muted" style="font-size:12px">This is a local profile, not a secure online account. Your information stays in this browser.</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const PROFILE_KEY='resolve2027_easy_profile', GOALS_KEY='resolve2027_easy_goals';
+  let profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');
+  let goals=JSON.parse(localStorage.getItem(GOALS_KEY)||'[]');
+  let editingId=null;
+  const $=id=>document.getElementById(id);
+  const save=()=>{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));localStorage.setItem(GOALS_KEY,JSON.stringify(goals));};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function boot(){ $('welcome').classList.toggle('hidden',!!profile);$('app').classList.toggle('hidden',!profile);if(profile){$('greeting').textContent=`Let's make it happen, ${profile.name}!`;render();} }
+  function render(){
+    $('totalStat').textContent=goals.length;
+    const complete=goals.filter(g=>g.tasks.length&&g.tasks.every(t=>t.done)).length;
+    const all=goals.reduce((n,g)=>n+g.tasks.length,0), checked=goals.reduce((n,g)=>n+g.tasks.filter(t=>t.done).length,0);
+    $('doneStat').textContent=complete;$('progressStat').textContent=(all?Math.round(checked/all*100):0)+'%';
+    $('goals').innerHTML=goals.length?goals.map(g=>{
+      const total=g.tasks.length,done=g.tasks.filter(t=>t.done).length,pct=total?Math.round(done/total*100):0;
+      return `<article class="goal"><div class="goal-top"><div><h3>${esc(g.name)}</h3><span class="muted" style="font-size:12px">${esc(g.category)}</span></div><span class="pill">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted" style="font-size:12px;margin-bottom:7px">${done} of ${total} tasks complete</div>${g.tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-goal="${g.id}" data-task="${t.id}" ${t.done?'checked':''}><label>${esc(t.name)}</label></div>`).join('')}<div class="actions"><button class="secondary" data-edit="${g.id}">Edit</button><button class="danger" data-delete="${g.id}">Delete</button></div></article>`;
+    }).join(''):'<div class="empty">No resolutions yet. Add your first goal and start building your 2027!</div>';
+  }
+  $('startBtn').onclick=()=>{const name=$('nameInput').value.trim();if(!name){$('nameInput').focus();return;}profile={name};save();boot();};
+  $('addBtn').onclick=()=>openGoal();
+  function openGoal(id=null){editingId=id;const g=goals.find(x=>x.id===id);$('modalTitle').textContent=g?'Edit resolution':'New resolution';$('goalName').value=g?.name||'';$('category').value=g?.category||'Personal growth';$('taskNames').value=g?.tasks.map(t=>t.name).join('\n')||'';$('goalModal').classList.remove('hidden');}
+  $('cancelGoal').onclick=()=>$('goalModal').classList.add('hidden');
+  $('saveGoal').onclick=()=>{const name=$('goalName').value.trim();if(!name){$('goalName').focus();return;}const lines=$('taskNames').value.split('\n').map(x=>x.trim()).filter(Boolean);if(editingId){const old=goals.find(g=>g.id===editingId);old.name=name;old.category=$('category').value;old.tasks=lines.map((n,i)=>({id:old.tasks[i]?.id||crypto.randomUUID(),name:n,done:old.tasks[i]?.name===n?old.tasks[i].done:false}));}else{goals.unshift({id:crypto.randomUUID(),name,category:$('category').value,tasks:lines.map(n=>({id:crypto.randomUUID(),name:n,done:false}))});}save();$('goalModal').classList.add('hidden');render();};
+  $('goals').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){const g=goals.find(x=>x.id===e.target.dataset.goal),t=g?.tasks.find(x=>x.id===e.target.dataset.task);if(t){t.done=e.target.checked;save();render();}}});
+  $('goals').addEventListener('click',e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit)openGoal(edit);if(del&&confirm('Delete this resolution?')){goals=goals.filter(g=>g.id!==del);save();render();}});
+  $('profileBtn').onclick=()=>{$('profileName').value=profile?.name||'';$('profileModal').classList.remove('hidden');};
+  $('closeProfile').onclick=()=>$('profileModal').classList.add('hidden');
+  $('saveProfile').onclick=()=>{const name=$('profileName').value.trim();if(name){profile.name=name;save();boot();$('profileModal').classList.add('hidden');}};
+  $('resetData').onclick=()=>{if(confirm('This will erase this browser’s RESOLVE 2027 profile and resolutions. Continue?')){localStorage.removeItem(PROFILE_KEY);localStorage.removeItem(GOALS_KEY);profile=null;goals=[];$('profileModal').classList.add('hidden');boot();}};
+  function countdown(){const now=new Date(),target=new Date(2027,0,1),diff=target-now;if(diff<=0){$('countdown').innerHTML='<div class="timebox"><strong>🎉</strong><small>Happy New Year 2027!</small></div>';return;}const units=[['Days',86400000],['Hours',3600000],['Minutes',60000],['Seconds',1000]];let left=diff;$('countdown').innerHTML=units.map(([label,size])=>{const n=Math.floor(left/size);left%=size;return `<div class="timebox"><strong>${n}</strong><small>${label}</small></div>`;}).join('');}
+  countdown();setInterval(countdown,1000);boot();
+})();
+</script>
+</body>
+</html>
